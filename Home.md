@@ -2,7 +2,7 @@
 
 ***
 
-The TDC Network Inference App is the Cytoscape application for the winner of the DREAM8 Breast Cancer Network prediction challenge 1A.
+The TDC Network Inference App is the Cytoscape application for the winner of the **DREAM8 Breast Cancer Network prediction challenge 1A**.
 This new network inference method consists of two components: a biological prior component and a Granger-causality-based algorithm component. 
 
 ## 1. Biological Prior Component
