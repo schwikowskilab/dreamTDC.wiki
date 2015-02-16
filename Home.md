@@ -14,9 +14,9 @@ Submatrices are extracted from each diffusion kernel by keeping only rows and co
 
 ## 2. Granger-causality-based Component
 
-LASSO-penalized regression is applied to infer causal relationships. At each time point, each of the data probes are regressed on all other values in the data matrix from the same cell line and stimulus conditions. Different inhibitors are treated as different examples for the same regression task. We choose the LASSO meta-parameter value such that all auto-regression weights are exactly zero. Any remaining non-zero weights are therefore assumed to contain causal information beyond the auto-regression.
+LASSO-penalized regression is applied to infer causal relationships. At each time point, each of the data probes are regressed on all other values in the data matrix from the same cell line and stimulus conditions. Different inhibitors are treated as different examples for the same regression task. The algorithm chooses the LASSO meta-parameter value such that all auto-regression weights are exactly zero. Any remaining non-zero weights are therefore assumed to contain causal information beyond the auto-regression.
 
-We distinguish causal links based on the temporal positioning of non-zero weights. For a given response probe, if a non-zero weight appears in a feature probe from a previous or current time point, that weight is assigned to the inferred edge from the feature probe to the response probe. Conversely, if a non-zero weight comes from a future time point, the weight is assigned to the edge from the response probe to the feature probe.
+The algorithm distinguish causal links based on the temporal positioning of non-zero weights. For a given response probe, if a non-zero weight appears in a feature probe from a previous or current time point, that weight is assigned to the inferred edge from the feature probe to the response probe. Conversely, if a non-zero weight comes from a future time point, the weight is assigned to the edge from the response probe to the feature probe.
 
 Each regression task is normalized by the sum of the absolute values of the regression weights, so that each weight is on the interval [-1,1]. Finally, to combine across time points, the values for each edge are simply mean-averaged.
 
